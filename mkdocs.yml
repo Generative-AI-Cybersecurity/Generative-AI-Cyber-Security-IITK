@@ -81,8 +81,9 @@ nav:
           #- Exploitation Techniques 3 - Post-Exploitation Basics:
           #- Wireless Security - WPA2 Cracking Execution, Rogue AP:
 
-      - Advance Red Teaming & AI-Driven Attacks:
-          - Coming Soon: pentesting-and-ethical-hacking\coming-soon\index.md
+      - Advanced Red Teaming & AI-Driven Attacks:
+          - AI-Assisted Reconnaissance and Phishing Simulation: advanced-red-teaming-and-ai/ai-recon-and-phishing-simulation/index.md
+          - AI and Payload Variation, and Its Limits: advanced-red-teaming-and-ai/ai-payload-variation-limits/index.md
 
       - SOC, DFIR & AIML for Defense:
           - Coming Soon: pentesting-and-ethical-hacking\coming-soon\index.md

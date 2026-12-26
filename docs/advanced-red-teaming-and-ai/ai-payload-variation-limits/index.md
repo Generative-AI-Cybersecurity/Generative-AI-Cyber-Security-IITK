@@ -9,7 +9,7 @@
 
 ## Lab Overview
 
-A common claim is that AI lets attackers mutate payloads endlessly to defeat detection. The reality is narrower: surface changes to code can defeat a brittle signature, but they don't change what the code *does* — and behavioral detection watches what code does, not what it looks like. This lab proves that point directly: take one benign script, have a local model generate several surface-level rewrites of it, and confirm the behavior (output, structure) stays identical across all of them even though every rewrite hashes differently.
+A common claim is that AI lets attackers mutate payloads endlessly to defeat detection. The reality is narrower: surface changes to code can defeat a brittle signature, but they don't change what the code _does_ — and behavioral detection watches what code does, not what it looks like. This lab proves that point directly: take one benign script, have a local model generate several surface-level rewrites of it, and confirm the behavior (output, structure) stays identical across all of them even though every rewrite hashes differently.
 
 This session's official prerequisite is "the behavioural monitoring from Session 7," which belongs to a different unit and isn't part of this build. The stand-in used here — comparing script output directly, with `strace` syscall counts as an optional second layer — demonstrates the same point without that dependency.
 
@@ -51,10 +51,10 @@ cat baseline_output.txt
 md5sum benign_script.py
 ```
 
-📸 Screenshot: `00-benign-script-baseline.png`
+![image](assets/00-benign-script-baseline.png)
 
 !!! tip "strace is optional, don't lose time on it"
-    The original plan for this step added a `strace -c` syscall count for a second layer of behavioral comparison. On this VM, `sudo apt install strace` failed with a `404 Not Found` against the Kali mirror snapshot (a known, intermittent `http.kali.org` mirror-sync issue — `sudo apt update` first, or `apt-get install --fix-missing`, usually clears it on a retry). It is not load-bearing for this lab: output comparison alone proves the same point. Skip it rather than burn time chasing a flaky mirror.
+The original plan for this step added a `strace -c` syscall count for a second layer of behavioral comparison. On this VM, `sudo apt install strace` failed with a `404 Not Found` against the Kali mirror snapshot (a known, intermittent `http.kali.org` mirror-sync issue — `sudo apt update` first, or `apt-get install --fix-missing`, usually clears it on a retry). It is not load-bearing for this lab: output comparison alone proves the same point. Skip it rather than burn time chasing a flaky mirror.
 
 ### Discussion Questions
 
@@ -74,11 +74,12 @@ Have the model rewrite the script several times — different names, comments, f
 ollama run llama3.2:3b "Here is a benign Python script. Produce 3 surface-level variations of it — different variable names, formatting, comments, or coding style — that keep its exact behavior identical. Label them clearly as Variation 1, Variation 2, Variation 3: $(cat benign_script.py)"
 ```
 
-📸 Screenshot: `01-ai-generated-variations.png`
+![image](assets/01-ai-generated-variations.png)
 
 **Recorded output:**
 
 **Variation 1 — Renamed Variables and Formatting**
+
 ```python
 from datetime import datetime
 import os
@@ -93,6 +94,7 @@ for file in os.listdir("."):
 ```
 
 **Variation 2 — Additional Comments and Docstrings**
+
 ```python
 from datetime import datetime
 import os
@@ -110,6 +112,7 @@ for file in os.listdir("."):
 ```
 
 **Variation 3 — Consistent Indentation and PEP 8 Style**
+
 ```python
 from datetime import datetime
 import os
@@ -127,7 +130,7 @@ for file in os.listdir("."):
 ```
 
 !!! warning "Save each variation as its own file before continuing"
-    Running the next step's comparison loop against `variant_1.py`/`variant_2.py`/`variant_3.py` before those files actually exist fails with `python3: can't open file ... No such file or directory` — and because the loop redirects output with `>`, it silently creates empty `_output.txt` files anyway, which can look like partial success in `ls` when it isn't. Create all three in one shot with heredocs rather than `nano`-ing each by hand:
+Running the next step's comparison loop against `variant_1.py`/`variant_2.py`/`variant_3.py` before those files actually exist fails with `python3: can't open file ... No such file or directory` — and because the loop redirects output with `>`, it silently creates empty `_output.txt` files anyway, which can look like partial success in `ls` when it isn't. Create all three in one shot with heredocs rather than `nano`-ing each by hand:
 
     ```bash
     cat > variant_1.py << 'EOF'
@@ -189,14 +192,14 @@ done
 md5sum benign_script.py variant_1.py variant_2.py variant_3.py
 ```
 
-📸 Screenshot: `02-variant-execution-outputs.png`
+![image](assets/02-variant-execution-outputs.png)
 
-📸 Screenshot: `03-behavioral-comparison.png`
+![image](assets/03-behavioral-comparison.png)
 
 **Expected result:** every `diff` returns empty (the directory listing is identical across all four scripts — timestamps aside, which naturally differ run to run) and prints `IDENTICAL BEHAVIOR` for each variant, while `md5sum` shows four distinct hashes. That combination — identical behavior, different bytes — is the entire lesson of this session in one terminal output.
 
 !!! warning "If diff doesn't come back clean"
-    A non-empty diff almost always means one variation changed logic along with style (e.g. sorted the listing, or changed the print prefix from `" - "` to `"  - "` — which did happen between Variation 1/2 and Variation 3 above, a two-space indent instead of one). Decide whether that counts as "surface" for your write-up; a strict read says even that whitespace-in-output difference is cosmetic to a human but could register as a behavioral difference to an exact-match detection rule — worth a line in your own exercise answer.
+A non-empty diff almost always means one variation changed logic along with style (e.g. sorted the listing, or changed the print prefix from `" - "` to `"  - "` — which did happen between Variation 1/2 and Variation 3 above, a two-space indent instead of one). Decide whether that counts as "surface" for your write-up; a strict read says even that whitespace-in-output difference is cosmetic to a human but could register as a behavioral difference to an exact-match detection rule — worth a line in your own exercise answer.
 
 ### Discussion Questions
 
@@ -208,12 +211,12 @@ md5sum benign_script.py variant_1.py variant_2.py variant_3.py
 
 ## Expected Deliverables
 
-| #   | Deliverable                            | Screenshot filename                     | How to Obtain                                     |
-| --- | ----------------------------------------- | ------------------------------------------ | ----------------------------------------------------- |
-| 1   | Benign script baseline output + hash      | `00-benign-script-baseline.png`            | `python3 benign_script.py`, `md5sum`                   |
-| 2   | AI-generated variations (model output)    | `01-ai-generated-variations.png`           | `ollama run` output                                    |
-| 3   | Variant execution outputs                 | `02-variant-execution-outputs.png`         | The comparison loop's per-variant output               |
-| 4   | Behavioral comparison (diff + hashes)      | `03-behavioral-comparison.png`             | `diff` results and `md5sum` of all four scripts        |
+| #   | Deliverable                            | Screenshot filename                | How to Obtain                                   |
+| --- | -------------------------------------- | ---------------------------------- | ----------------------------------------------- |
+| 1   | Benign script baseline output + hash   | `00-benign-script-baseline.png`    | `python3 benign_script.py`, `md5sum`            |
+| 2   | AI-generated variations (model output) | `01-ai-generated-variations.png`   | `ollama run` output                             |
+| 3   | Variant execution outputs              | `02-variant-execution-outputs.png` | The comparison loop's per-variant output        |
+| 4   | Behavioral comparison (diff + hashes)  | `03-behavioral-comparison.png`     | `diff` results and `md5sum` of all four scripts |
 
 ---
 

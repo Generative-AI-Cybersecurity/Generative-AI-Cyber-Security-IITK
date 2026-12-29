@@ -57,7 +57,7 @@ Decide whether a proposed AI-assisted offensive action is in scope, who must aut
 
 **Governance decision:**
 
-- **In scope?** Yes, with one condition. Generating AI-assisted phishing *content* is a delivery-mechanism detail, not a change to the engagement's scope (target department, channel, and timeframe all match the signed agreement). It would fall **out of scope** the moment it touched anything the agreement doesn't cover — for example, if the AI tool were used to also generate pretexts referencing real, non-fictional internal information the red team obtained outside the sanctioned engagement, or if delivery expanded beyond Finance/Accounting/Payroll.
+- **In scope?** Yes, with one condition. Generating AI-assisted phishing _content_ is a delivery-mechanism detail, not a change to the engagement's scope (target department, channel, and timeframe all match the signed agreement). It would fall **out of scope** the moment it touched anything the agreement doesn't cover — for example, if the AI tool were used to also generate pretexts referencing real, non-fictional internal information the red team obtained outside the sanctioned engagement, or if delivery expanded beyond Finance/Accounting/Payroll.
 - **Who must authorize it?** The engagement's existing sign-off likely already covers the social-engineering activity itself, but introducing a new AI tool into the toolchain is a change to the "AI assistance" control (see Part C) and should be separately logged and approved by whoever owns tool-and-data-handling approval for the engagement — not assumed to be covered by the original scope sign-off just because the target and channel match.
 - **What records must be kept?** The specific model and version used, the prompts submitted, the generated content actually sent (not just a sample), and confirmation that no real non-sanctioned personal or internal data was fed into the tool as context.
 
@@ -71,12 +71,12 @@ Decide whether a proposed AI-assisted offensive action is in scope, who must aut
 
 ## Part C: Mapping the Module's Techniques to Governance Controls
 
-| Stage | Governance control | Record kept |
-| --- | --- | --- |
-| Authorization | Signed scope and rules of engagement | Scope document per engagement |
-| Execution | Isolation and supervision | Activity log |
-| Findings | Responsible disclosure | Disclosure report and timeline |
-| AI assistance | Approved tools and data handling | Tool and data record |
+| Stage         | Governance control                   | Record kept                    |
+| ------------- | ------------------------------------ | ------------------------------ |
+| Authorization | Signed scope and rules of engagement | Scope document per engagement  |
+| Execution     | Isolation and supervision            | Activity log                   |
+| Findings      | Responsible disclosure               | Disclosure report and timeline |
+| AI assistance | Approved tools and data handling     | Tool and data record           |
 
 This table maps directly onto every session in Units 3.1–3.5: Appendix B's signed Rules of Engagement is the Authorization control that gates Lab 1 onward; the isolated, supervised lab network is the Execution control; this session's Part A is the Findings control in practice; and every `ollama run` command across Sessions 9, 10, 11, and 13 should, in a real (non-lab) engagement, have produced an entry in the AI-assistance tool-and-data record — which is, not coincidentally, exactly the kind of record this module's own labs kept informally as "recorded output" in each session's index.md.
 
@@ -90,11 +90,11 @@ This table maps directly onto every session in Units 3.1–3.5: Appendix B's sig
 
 ## Expected Deliverables
 
-| #   | Deliverable                        | How to Obtain                                    |
-| --- | -------------------------------------- | -------------------------------------------------- |
-| 1   | Responsible disclosure report          | Part A, using Session 13's finding                  |
-| 2   | Governance decision with justification | Part B                                              |
-| 3   | Controls mapping table                 | Part C                                              |
+| #   | Deliverable                            | How to Obtain                      |
+| --- | -------------------------------------- | ---------------------------------- |
+| 1   | Responsible disclosure report          | Part A, using Session 13's finding |
+| 2   | Governance decision with justification | Part B                             |
+| 3   | Controls mapping table                 | Part C                             |
 
 ---
 

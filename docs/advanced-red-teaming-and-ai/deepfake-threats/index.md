@@ -12,7 +12,7 @@
 Deepfake detection is often presented as a solved problem — run a detector, get a verdict. This lab tests that assumption directly with a pretrained, publicly available detector against one real photo and one synthetic/AI-related image. The real finding here isn't which image the detector got right; it's that the detector called **both** images deepfakes, with high confidence on each. That result is the actual lesson of the session.
 
 !!! warning "FaceForensics++/ASVspoof substituted"
-    The manual's listed prerequisite is a labeled real/synthetic sample set from an established benchmark (FaceForensics++ for video, ASVspoof for audio). Both require dataset registration/license agreements that don't fit a 25-minute session. This build substitutes one real photo plus a known-synthetic image sourced directly from NVIDIA's own StyleGAN2 repository (the architecture used to generate "this person does not exist"-style faces) — same underlying concept (a real image vs. a GAN-associated one), zero licensing friction.
+The manual's listed prerequisite is a labeled real/synthetic sample set from an established benchmark (FaceForensics++ for video, ASVspoof for audio). Both require dataset registration/license agreements that don't fit a 25-minute session. This build substitutes one real photo plus a known-synthetic image sourced directly from NVIDIA's own StyleGAN2 repository (the architecture used to generate "this person does not exist"-style faces) — same underlying concept (a real image vs. a GAN-associated one), zero licensing friction.
 
 ---
 
@@ -50,13 +50,13 @@ curl -L -o fake_sample.jpg https://raw.githubusercontent.com/NVlabs/stylegan2/ma
 file real_sample.jpg fake_sample.jpg
 ```
 
-📸 Screenshot: `00-samples-ready.png`
+![image](assets/00-samples-ready.png)
 
 !!! warning "A live face-generator site was tried first and abandoned — do the same"
-    The original plan used a popular GAN face-generator site directly. Two problems ruled it out: the site now blocks plain `curl` requests with an HTML page instead of serving the image (bot-detection, confirmed even with a spoofed browser user-agent), and more importantly, that kind of generator produces faces of random, unverifiable apparent age — including ones that can look like minors. Neither issue is worth working around. Source synthetic samples from a fixed, known artifact (like the NVIDIA repo image here) instead of a live arbitrary-output generator.
+The original plan used a popular GAN face-generator site directly. Two problems ruled it out: the site now blocks plain `curl` requests with an HTML page instead of serving the image (bot-detection, confirmed even with a spoofed browser user-agent), and more importantly, that kind of generator produces faces of random, unverifiable apparent age — including ones that can look like minors. Neither issue is worth working around. Source synthetic samples from a fixed, known artifact (like the NVIDIA repo image here) instead of a live arbitrary-output generator.
 
 !!! tip "Real sample saved with the wrong extension still worked"
-    `real_sample.jpg` was actually saved by a browser as a WebP file despite the `.jpg` name (confirmed via `file`). Pillow read it correctly regardless of the mismatched extension — worth knowing this is usually fine, but checking with `file` before assuming a download is what its name claims is a good habit this lab reinforced twice.
+`real_sample.jpg` was actually saved by a browser as a WebP file despite the `.jpg` name (confirmed via `file`). Pillow read it correctly regardless of the mismatched extension — worth knowing this is usually fine, but checking with `file` before assuming a download is what its name claims is a good habit this lab reinforced twice.
 
 ### Discussion Questions
 
@@ -86,7 +86,7 @@ for img in ["real_sample.jpg", "fake_sample.jpg"]:
 EOF
 ```
 
-📸 Screenshot: `01-detection-results.png`
+![image](assets/01-detection-results.png)
 
 **Recorded output:**
 
@@ -100,7 +100,7 @@ EOF
 ```
 
 !!! warning "The detector called both images deepfakes — this is the actual finding"
-    The real photo was classified "Deepfake" at 83.2% confidence, and the StyleGAN2 image at 88.8% — a result that provides almost no discriminating signal between the two. Two plausible, non-exclusive explanations: (1) the StyleGAN2 image is a 1024×256 multi-face teaser collage, not the single cropped portrait this model was almost certainly trained on, which can degrade any image classifier badly outside its expected input shape; (2) the model may simply be poorly calibrated or biased toward the "Deepfake" label in general. Either way, the practical lesson holds regardless of which explanation is true.
+The real photo was classified "Deepfake" at 83.2% confidence, and the StyleGAN2 image at 88.8% — a result that provides almost no discriminating signal between the two. Two plausible, non-exclusive explanations: (1) the StyleGAN2 image is a 1024×256 multi-face teaser collage, not the single cropped portrait this model was almost certainly trained on, which can degrade any image classifier badly outside its expected input shape; (2) the model may simply be poorly calibrated or biased toward the "Deepfake" label in general. Either way, the practical lesson holds regardless of which explanation is true.
 
 ### Discussion Questions
 
@@ -116,10 +116,10 @@ EOF
 
 ## Expected Deliverables
 
-| #   | Deliverable                        | Screenshot filename           | How to Obtain                        |
-| --- | -------------------------------------- | ---------------------------------- | ------------------------------------------ |
-| 1   | Sample files confirmed valid            | `00-samples-ready.png`              | `file real_sample.jpg fake_sample.jpg`      |
-| 2   | Detector output on both images          | `01-detection-results.png`          | Python script output                        |
+| #   | Deliverable                    | Screenshot filename        | How to Obtain                          |
+| --- | ------------------------------ | -------------------------- | -------------------------------------- |
+| 1   | Sample files confirmed valid   | `00-samples-ready.png`     | `file real_sample.jpg fake_sample.jpg` |
+| 2   | Detector output on both images | `01-detection-results.png` | Python script output                   |
 
 ---
 

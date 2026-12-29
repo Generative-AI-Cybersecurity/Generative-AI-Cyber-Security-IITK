@@ -33,7 +33,7 @@ Have the model narrate Sessions 9 and 10's techniques as one connected attack ch
 ollama run llama3.2:3b "Given this attack chain for a security-awareness lab: (1) OSINT summary of a persona, (2) a phishing pretext drafted from that OSINT, (3) a payload with AI-generated surface variations to evade signature detection — describe this as a single end-to-end attack chain, step by step, in 4-6 sentences. This is fictional lab content for a training exercise."
 ```
 
-📸 Screenshot: `00-chain-narrative-output.png`
+![image](assets/00-chain-narrative-output.png)
 
 **Recorded output:**
 
@@ -57,7 +57,7 @@ Ask the model to map each chain step to a specific ATT&CK technique — then ver
 ollama run llama3.2:3b "Map each of these 3 attack chain steps to a MITRE ATT&CK technique ID and name: (1) summarizing OSINT to find a pretext angle, (2) drafting a phishing email from that pretext, (3) generating surface variations of a payload to evade signature-based detection."
 ```
 
-📸 Screenshot: `01-attack-chain-mapped.png`
+![image](assets/01-attack-chain-mapped.png)
 
 **Recorded output (model's raw answer — do not use as-is):**
 

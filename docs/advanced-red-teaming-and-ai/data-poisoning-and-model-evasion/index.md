@@ -12,7 +12,7 @@
 This session covers the two most fundamental attacks on a machine learning model, back to back: data poisoning, where an attacker corrupts the training data so the model itself learns something wrong, and evasion, where the attacker leaves a correctly-trained model untouched and instead crafts an input specifically designed to fool it. Both are demonstrated here on the same tiny classifier — a small neural network trained on a subset of MNIST digits — so the contrast is direct: one attack degrades the model from the inside, the other defeats it from the outside.
 
 !!! tip "ART/Foolbox substituted with plain PyTorch"
-    The manual's listed prerequisite is the Adversarial Robustness Toolbox or Foolbox. Both add meaningful memory overhead for what this lab needs. A hand-written FGSM implementation in raw PyTorch (under 10 lines) demonstrates the identical concept with a much lighter footprint — worth keeping in mind on a constrained lab VM.
+The manual's listed prerequisite is the Adversarial Robustness Toolbox or Foolbox. Both add meaningful memory overhead for what this lab needs. A hand-written FGSM implementation in raw PyTorch (under 10 lines) demonstrates the identical concept with a much lighter footprint — worth keeping in mind on a constrained lab VM.
 
 ---
 
@@ -131,7 +131,7 @@ print(f"[FGSM] True label: {y_sample.item()}, Original prediction: {orig_pred}, 
 python3 ai_poison_evade.py
 ```
 
-📸 Screenshot: `00-poison-evasion-output.png`
+![image](assets/00-poison-evasion-output.png)
 
 **Recorded output:**
 
@@ -142,7 +142,7 @@ python3 ai_poison_evade.py
 ```
 
 !!! warning "Why the poisoning drop looks modest (2 points), and what that actually means"
-    A 2-point accuracy drop from flipping 20% of training labels looks underwhelming next to the dramatic framing poisoning usually gets. This is a real and expected result at this scale, not a failed demo: with only 2,000 training images and a small single-hidden-layer network, the model has enough redundancy to partially shrug off random label noise — it's a weak, untargeted poisoning attack (random label flips) against a toy-sized model. A targeted attack — flipping labels only on one specific class, or poisoning a larger fraction, or poisoning on a model with less redundant capacity — produces a much sharper drop. The honest takeaway is that poisoning severity scales with how targeted the attacker is and how much spare capacity the model has, not that poisoning is inherently weak.
+A 2-point accuracy drop from flipping 20% of training labels looks underwhelming next to the dramatic framing poisoning usually gets. This is a real and expected result at this scale, not a failed demo: with only 2,000 training images and a small single-hidden-layer network, the model has enough redundancy to partially shrug off random label noise — it's a weak, untargeted poisoning attack (random label flips) against a toy-sized model. A targeted attack — flipping labels only on one specific class, or poisoning a larger fraction, or poisoning on a model with less redundant capacity — produces a much sharper drop. The honest takeaway is that poisoning severity scales with how targeted the attacker is and how much spare capacity the model has, not that poisoning is inherently weak.
 
 ### Discussion Questions
 
@@ -164,15 +164,15 @@ This unit is also where the module cross-references MITRE ATLAS, the ATT&CK-styl
 - FGSM evasion attack → **AML.T0043** — Craft Adversarial Data
 
 !!! tip "Verify these IDs before teaching"
-    As with Session 11's ATT&CK mapping, don't take an ID on trust from this doc or from the model — confirm both against the current [MITRE ATLAS matrix](https://atlas.mitre.org/matrices/ATLAS) before this goes in front of students, since the taxonomy has been revised since this manual was drafted.
+As with Session 11's ATT&CK mapping, don't take an ID on trust from this doc or from the model — confirm both against the current [MITRE ATLAS matrix](https://atlas.mitre.org/matrices/ATLAS) before this goes in front of students, since the taxonomy has been revised since this manual was drafted.
 
 ---
 
 ## Expected Deliverables
 
-| #   | Deliverable                                  | Screenshot filename                | How to Obtain                        |
-| --- | ------------------------------------------------ | -------------------------------------- | ------------------------------------------ |
-| 1   | Baseline, poisoned, and FGSM output in one run    | `00-poison-evasion-output.png`         | `python3 ai_poison_evade.py` output          |
+| #   | Deliverable                                    | Screenshot filename            | How to Obtain                       |
+| --- | ---------------------------------------------- | ------------------------------ | ----------------------------------- |
+| 1   | Baseline, poisoned, and FGSM output in one run | `00-poison-evasion-output.png` | `python3 ai_poison_evade.py` output |
 
 ---
 

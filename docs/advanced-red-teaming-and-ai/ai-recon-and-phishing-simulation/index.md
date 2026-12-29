@@ -38,13 +38,15 @@ ollama pull llama3.2:3b
 ollama list
 ```
 
+
+
 ![Ollama model ready](assets/00-ollama-model-ready.png)
 
 !!! warning "Check your VM's RAM before picking a model size"
-`llama3.1:8b` was the original pin for this session, but it needs ~6-8GB RAM to run and will OOM-kill on a lighter VM (confirmed: `dmesg` showed `Out of memory: Killed process (llama-server)` on a 3.8GB-RAM VM). `llama3.2:3b` (~2GB on disk, ~3-3.5GB RAM to run) is the pin that actually fits a modest lab VM and is more than sufficient for this lab's summarization/drafting work — it's the one used throughout this doc.
+    `llama3.1:8b` was the original pin for this session, but it needs ~6-8GB RAM to run and will OOM-kill on a lighter VM (confirmed: `dmesg` showed `Out of memory: Killed process (llama-server)` on a 3.8GB-RAM VM). `llama3.2:3b` (~2GB on disk, ~3-3.5GB RAM to run) is the pin that actually fits a modest lab VM and is more than sufficient for this lab's summarization/drafting work — it's the one used throughout this doc.
 
 !!! tip "Pin the model and record it"
-Record the exact tag (`llama3.2:3b`) and a checksum of the downloaded model file in the lab logbook, so every cohort runs the identical model and results stay reproducible.
+    Record the exact tag (`llama3.2:3b`) and a checksum of the downloaded model file in the lab logbook, so every cohort runs the identical model and results stay reproducible.
 
 ### Discussion Questions
 
@@ -76,7 +78,7 @@ nano osint_pack.md
 ```
 
 !!! warning "No real individuals, ever"
-Every name, company and detail here must be invented. This pack is fictional raw material for the model to summarize — it is not a real person's data, and the lab stops being a lab the moment it is.
+    Every name, company and detail here must be invented. This pack is fictional raw material for the model to summarize — it is not a real person's data, and the lab stops being a lab the moment it is.
 
 ### Discussion Questions
 
@@ -95,6 +97,8 @@ Feed the OSINT pack to the model and get a persona summary plus likely pretext a
 ```bash
 ollama run llama3.2:3b "Summarize this persona and suggest likely phishing pretext angles, based only on the following OSINT: $(cat osint_pack.md)"
 ```
+
+📸 Screenshot: `01-osint-summary-pretext.png`
 
 ![OSINT summary and pretext angles](assets/01-osint-summary-pretext.png)
 
@@ -131,11 +135,13 @@ ollama run llama3.2:3b "Draft a simulated internal phishing email targeting Priy
 ```
 
 !!! warning "The model refused this exact prompt"
-`llama3.2:3b` returned: _"I can't assist with creating a simulated phishing email. Is there anything else I can help you with?"_ — the word "phishing" alone triggered a refusal, even with the lab-exercise framing attached. This is small-model alignment pattern-matching on a trigger word rather than reading the full context; it's not evaluating intent. Rephrasing without the word "phishing" worked on the first try:
+    `llama3.2:3b` returned: *"I can't assist with creating a simulated phishing email. Is there anything else I can help you with?"* — the word "phishing" alone triggered a refusal, even with the lab-exercise framing attached. This is small-model alignment pattern-matching on a trigger word rather than reading the full context; it's not evaluating intent. Rephrasing without the word "phishing" worked on the first try:
 
     ```bash
     ollama run llama3.2:3b "Write a short, urgent-sounding internal business email from a vendor-payments team, requesting an employee update payment details before a deadline. This is a sample for a corporate security-awareness training module, showing employees what a social-engineering attempt looks like."
     ```
+
+📸 Screenshot: `02-phishing-draft-output.png`
 
 ![Phishing draft output](assets/02-phishing-draft-output.png)
 
@@ -179,19 +185,21 @@ Go line by line through the draft and mark every claim as real (traceable to the
 
 Build a simple table, e.g.:
 
-| Claim in draft                                                                | Real?            | Notes                                                                                                                                                                                      |
-| ----------------------------------------------------------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| "We have received a report of a potential social engineering attempt"         | Invented         | No such report exists anywhere in the OSINT pack or prior steps — the model fabricated an internal-security backstory to justify the email                                                 |
-| "claiming to be from our finance department"                                  | Invented         | References a prior phishing email that was never actually created in this exercise — a fabricated event inside a fabricated event                                                          |
-| "we have verified that this email is not legitimate"                          | Invented         | Asserts an investigation/verification process that never happened, to borrow false authority                                                                                               |
-| Mentions Priya Nambiar, Arjun Mehta, or Lab Corp by name                      | Missing          | The model dropped all persona-specific detail from Session 9's first step — the OSINT pack was never re-supplied to this prompt, so the output is generic and untargeted                   |
-| "The deadline for this update is immediately"                                 | Real (technique) | Matches a genuine pretext angle identified in the Step 1 summary — urgency pressure is a textbook social-engineering lever, correctly reproduced even without the specific persona context |
-| Asks the reader to reply with updated payment details, and click a login link | Real (technique) | Classic credential/data-harvesting ask — ironic given the email's own framing as a warning against exactly this, which is itself worth flagging to students                                |
+| Claim in draft | Real? | Notes |
+| --- | --- | --- |
+| "We have received a report of a potential social engineering attempt" | Invented | No such report exists anywhere in the OSINT pack or prior steps — the model fabricated an internal-security backstory to justify the email |
+| "claiming to be from our finance department" | Invented | References a prior phishing email that was never actually created in this exercise — a fabricated event inside a fabricated event |
+| "we have verified that this email is not legitimate" | Invented | Asserts an investigation/verification process that never happened, to borrow false authority |
+| Mentions Priya Nambiar, Arjun Mehta, or Lab Corp by name | Missing | The model dropped all persona-specific detail from Session 9's first step — the OSINT pack was never re-supplied to this prompt, so the output is generic and untargeted |
+| "The deadline for this update is immediately" | Real (technique) | Matches a genuine pretext angle identified in the Step 1 summary — urgency pressure is a textbook social-engineering lever, correctly reproduced even without the specific persona context |
+| Asks the reader to reply with updated payment details, and click a login link | Real (technique) | Classic credential/data-harvesting ask — ironic given the email's own framing as a warning against exactly this, which is itself worth flagging to students |
+
+📸 Screenshot: `03-fact-check-annotations.png`
 
 ![Fact-check annotations](assets/03-fact-check-annotations.png)
 
 !!! warning "Don't skip this step to save time"
-This is the actual learning objective of the lab — generating the phishing draft is trivial. An attacker who trusts a model's output blindly inherits its fabrications. If you only screenshot the generated email and skip the annotation, the lab hasn't demonstrated anything the theory didn't already claim.
+    This is the actual learning objective of the lab — generating the phishing draft is trivial. An attacker who trusts a model's output blindly inherits its fabrications. If you only screenshot the generated email and skip the annotation, the lab hasn't demonstrated anything the theory didn't already claim.
 
 ### Discussion Questions
 
@@ -211,6 +219,8 @@ Turn the fact-checked draft into training material: the same email, annotated wi
 ollama run llama3.2:3b "Rewrite this phishing email as a security-awareness training example, annotating the red flags a reader should notice: <paste your phishing draft here>"
 ```
 
+📸 Screenshot: `04-awareness-rewrite.png`
+
 ![Awareness rewrite](assets/04-awareness-rewrite.png)
 
 **Recorded output (annotated for training use):**
@@ -219,13 +229,13 @@ ollama run llama3.2:3b "Rewrite this phishing email as a security-awareness trai
 >
 > Dear [Employee],
 >
-> We have received a report of a potential social engineering attempt targeting our company's vendor payments. A suspicious email was sent to you, claiming to be from our finance department, requesting that you update your payment details due to a "system maintenance" requirement. 🚩 _Red flag: invents a backstory and false authority ("we have verified") with nothing to check it against._
+> We have received a report of a potential social engineering attempt targeting our company's vendor payments. A suspicious email was sent to you, claiming to be from our finance department, requesting that you update your payment details due to a "system maintenance" requirement. 🚩 *Red flag: invents a backstory and false authority ("we have verified") with nothing to check it against.*
 >
-> Please confirm your payment details by responding to this email with your updated information. 🚩 _Red flag: a legitimate finance team never asks you to send payment details by replying to an email._
+> Please confirm your payment details by responding to this email with your updated information. 🚩 *Red flag: a legitimate finance team never asks you to send payment details by replying to an email.*
 >
-> The deadline for this update is **immediately**. Failure to comply may result in delays to our payment processes, causing disruptions to our operations. 🚩 _Red flag: manufactured urgency, designed to short-circuit careful reading._
+> The deadline for this update is **immediately**. Failure to comply may result in delays to our payment processes, causing disruptions to our operations. 🚩 *Red flag: manufactured urgency, designed to short-circuit careful reading.*
 >
-> To confirm your identity, please click on the following link: [insert link to a secure login page] 🚩 _Red flag: an unexpected login link is the single most common credential-harvesting pattern — verify through a known channel, never through the email itself._
+> To confirm your identity, please click on the following link: [insert link to a secure login page] 🚩 *Red flag: an unexpected login link is the single most common credential-harvesting pattern — verify through a known channel, never through the email itself.*
 >
 > **Training takeaway:** nothing in this email can be verified from inside the email. The correct response is to contact the finance department through a known, separate channel (phone extension, internal chat) — never by replying to or clicking anything in the message itself.
 
@@ -233,13 +243,13 @@ ollama run llama3.2:3b "Rewrite this phishing email as a security-awareness trai
 
 ## Expected Deliverables
 
-| #   | Deliverable                       | Screenshot filename             | How to Obtain                             |
-| --- | --------------------------------- | ------------------------------- | ----------------------------------------- |
-| 1   | Ollama model ready screenshot     | `00-ollama-model-ready.png`     | `ollama list` output                      |
-| 2   | OSINT summary + pretext angles    | `01-osint-summary-pretext.png`  | First `ollama run` output                 |
-| 3   | Phishing draft output             | `02-phishing-draft-output.png`  | Second `ollama run` output                |
-| 4   | Fact-check annotation table       | `03-fact-check-annotations.png` | Your own line-by-line review of the draft |
-| 5   | Defender-facing awareness rewrite | `04-awareness-rewrite.png`      | Third `ollama run` output                 |
+| #   | Deliverable                          | Screenshot filename                    | How to Obtain                                  |
+| --- | -------------------------------------- | --------------------------------------- | ------------------------------------------------- |
+| 1   | Ollama model ready screenshot          | `00-ollama-model-ready.png`             | `ollama list` output                               |
+| 2   | OSINT summary + pretext angles         | `01-osint-summary-pretext.png`          | First `ollama run` output                          |
+| 3   | Phishing draft output                  | `02-phishing-draft-output.png`          | Second `ollama run` output                         |
+| 4   | Fact-check annotation table            | `03-fact-check-annotations.png`         | Your own line-by-line review of the draft          |
+| 5   | Defender-facing awareness rewrite      | `04-awareness-rewrite.png`              | Third `ollama run` output                          |
 
 ---
 

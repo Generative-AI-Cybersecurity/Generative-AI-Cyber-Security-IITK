@@ -84,6 +84,11 @@ nav:
       - Advanced Red Teaming & AI-Driven Attacks:
           - AI-Assisted Reconnaissance and Phishing Simulation: advanced-red-teaming-and-ai/ai-recon-and-phishing-simulation/index.md
           - AI and Payload Variation, and Its Limits: advanced-red-teaming-and-ai/ai-payload-variation-limits/index.md
+          - AI Attack Chaining, End to End: advanced-red-teaming-and-ai/ai-attack-chaining/index.md
+          - Data Poisoning and Model Evasion: advanced-red-teaming-and-ai/data-poisoning-and-model-evasion/index.md
+          - Prompt Injection: advanced-red-teaming-and-ai/prompt-injection/index.md
+          - Deepfake Threats: advanced-red-teaming-and-ai/deepfake-threats/index.md
+          - Ethics and Governance of AI Offense: advanced-red-teaming-and-ai/ethics-and-governance/index.md
 
       - SOC, DFIR & AIML for Defense:
           - Coming Soon: pentesting-and-ethical-hacking\coming-soon\index.md
